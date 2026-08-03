@@ -1,0 +1,32 @@
+# Get editor completions based on the config schema
+"$schema" = 'https://starship.rs/config-schema.json'
+
+# Inserts a blank line between shell prompts
+add_newline = false
+
+palette = "kanagawa"
+
+[palettes.kanagawa]
+sumiInk0 = "#1f1f28"
+sumiInk1 = "#181820"
+sumiInk2 = "#2a2a37"
+surimiOrange = "#ffa066"
+carpYellow = "#e6c384"
+waveBlue = "#7e9cd8"
+springGreen = "#98bb6c"
+sakuraPink = "#d27e99"
+oniViolet = "#957fb8"
+crystalBlue = "#7fb4ca"
+oldWhite = "#c8c093"
+fujiGray = "#727169"
+
+[directory]
+style = "subtext0 bold"
+format = "[$path]($style)[$read_only]($read_only_style) "
+truncation_length = 3
+truncate_to_repo = true
+
+[character]
+success_symbol = "[❯](springGreen)"
+error_symbol = "[❯](sakuraPink)"
+

@@ -1,0 +1,60 @@
+function httpbat {
+	http --pretty=all --print=hb "$@" | bat
+}
+
+function dlog {
+  docker logs -f --tail 2000 "$@" | bat --paging=never -l log
+}
+
+function cheat {
+	httpbat cheat.sh/"$@"
+}
+
+function httpxml {
+	http "$@" | xmllint --format - | bat
+}
+
+function pods {
+	kubectl get pods -n "$@"
+}
+
+function klogs {
+	kubectl logs service/"$1" -n "$2"
+}
+
+function gquick {
+  git add .  && git commit -m "$@"
+}
+
+function gshove {
+  if [[ -n "$@" ]]
+  then
+    git add . && git commit -m "$@" && git push
+  else
+    local branch=`git rev-parse --abbrev-ref HEAD`
+    git add . && git commit -m "$branch" && git push
+  fi
+}
+
+function conflict-check {
+  local branch=`git rev-parse --abbrev-ref HEAD`
+  git merge-tree $(git merge-base "$@" "$branch") "$@" "$branch" | grep "<<<<<<<"
+}
+
+function gcom {
+  local branch=`git rev-parse --abbrev-ref HEAD`
+  git add . && git commit -m "$branch" 
+}
+
+function remoteit {
+  local cmd=`ssh -P $2 linaro@proxy$1.rt3.io`
+  echo "$cmd"
+  zsh "$cmd"
+}
+
+function awsuse {
+  local profile=$1
+  export AWS_PROFILE=$profile
+  echo "$profile active for AWS"
+}
+

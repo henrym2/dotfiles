@@ -1,0 +1,9 @@
+{
+  "name": "session-memory",
+  "version": "1.0.0",
+  "description": "Per-session memory in an Obsidian vault: a SessionStart hook scaffolds/reads each session's note and injects it; the session-summary skill records what was done; harness-evolve mines accumulated wins/failures into improvement suggestions.",
+  "author": {
+    "name": "Matthew Henry"
+  },
+  "keywords": ["memory", "obsidian", "session", "self-improvement"]
+}

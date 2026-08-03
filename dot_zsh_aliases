@@ -1,0 +1,34 @@
+alias ls='lsd'
+alias ll='ls -al'
+alias la='ls -a'
+
+alias ~="pushd ~"
+alias b="popd"
+alias p="pushd ~/p"
+alias bovine="pushd ~/p/bovine"
+alias bsql="pgcli postgres://postgres:XVVvQC4U0glZtfMRgAr@bovineplus-backend-1.cfcdtqlevkxd.eu-west-2.rds.amazonaws.com/bovineplus-backend-2-dev-1001"
+alias cls="clear"
+alias update="brew update && brew upgrade"
+alias utpsql="docker exec -it postgres psql --user postgres"
+alias rebash="source ~/.zshrc"
+alias javanuke="kill -9 $(jps | grep -v jps | tr '\n' ' ' | grep -o -E '[0-9]+' | tr '\n' ' ')"
+
+alias gitrecent='gitrecent.sh'
+alias gitmaster="git checkout master && git pull && git checkout -"
+alias gitmain="git checkout main && git pull && git checkout -"
+alias gitundo="git reset --soft HEAD~1"
+
+alias weather="http http://wttr.in/Dublin,Ireland"
+alias fs='fzf --preview "bat --color=always --style=numbers --line-range=:500 {}"'
+alias ts='rfv.sh'
+alias gs="git status"
+alias isNodeRun="lsof -n -i :3000"
+alias ggsql="mycli -h localhost -P 3306 -u root -p mysql-secret-pw gathergo"
+alias ssql="mycli -h localhost -P 3306 -u root -p xtitle xtitle"
+alias srrain="rainfrog --driver mysql --username root --port 3306 --host localhost --database xtitle --password xtitle"
+alias pworkon='eval $(poetry env activate)'
+
+alias qq="opencode run -m github-copilot/gpt-5-mini"
+
+# thefuck alias
+eval $(thefuck --alias)
